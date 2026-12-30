@@ -34,6 +34,14 @@ def get_status(runner):
         return 'Unknown'
 
 # Load secret .env file
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 # Store credentials
 ENDPOINT1_HEADER_TOKEN            = os.getenv('ENDPOINT1_HEADER_TOKEN')
